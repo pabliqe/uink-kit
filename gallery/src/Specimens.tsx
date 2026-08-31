@@ -19,6 +19,7 @@ import {
   DialogTitle,
   DialogTrigger,
   DropdownFilter,
+  GitHubMark,
   Label,
   LanguageSelector,
   OnboardingDialog,
@@ -341,6 +342,25 @@ function OnboardingDialogSpecimen() {
   );
 }
 
+function GitHubMarkSpecimen() {
+  return (
+    <Specimen
+      id="github-mark"
+      name="GitHubMark"
+      description="Octicon mark; use currentColor. Typical size h-4 w-4 in chrome."
+    >
+      <div className="flex items-center gap-4 text-foreground">
+        <GitHubMark className="h-4 w-4" />
+        <GitHubMark className="h-6 w-6" />
+        <Button variant="blue" size="sm" className="gap-2">
+          GitHub
+          <GitHubMark className="h-4 w-4" />
+        </Button>
+      </div>
+    </Specimen>
+  );
+}
+
 function TooltipSpecimen() {
   return (
     <Specimen id="tooltip" name="Tooltip" description="Hover or focus the label">
@@ -359,6 +379,7 @@ const specimenByFile: Record<string, () => ReactNode> = {
   card: () => <CardSpecimen />,
   dialog: () => <DialogSpecimen />,
   "dropdown-filter": () => <DropdownFilterSpecimen />,
+  "github-mark": () => <GitHubMarkSpecimen />,
   label: () => <LabelSpecimen />,
   "language-selector": () => <LanguageSelectorSpecimen />,
   "onboarding-dialog": () => <OnboardingDialogSpecimen />,

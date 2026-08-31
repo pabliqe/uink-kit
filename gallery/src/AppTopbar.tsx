@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ExternalLink, Menu, Moon, Sun, X } from "lucide-react";
 import {
   Button,
+  GitHubMark,
   Separator,
 } from "@uink/ui";
 import type { Theme } from "./theme";
@@ -91,9 +92,9 @@ export function AppTopbar({
 
   const defaultCta = (
     <Button variant="blue" size="sm" className="gap-2" asChild>
-      <a href={GITHUB_URL} target="_blank" rel="noreferrer">
+      <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub">
         GitHub
-        <ExternalLink className="h-4 w-4" />
+        <GitHubMark className="h-4 w-4" />
       </a>
     </Button>
   );
