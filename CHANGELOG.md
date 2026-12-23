@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.6.4]
+- `Slider`: use opaque `hsl(var(--color-neutral-700))` for `--slider-fill` so the track/range no longer bleeds through the thumb
+
 ## [0.6.3]
 - `OnboardingDialog`: clamp description **and** bullets together behind “show more…”
 - `ShowMoreText`: clamp any block content (not only strings); add `resetKey`

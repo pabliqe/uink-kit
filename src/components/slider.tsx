@@ -11,7 +11,7 @@ const Slider = React.forwardRef<
     data-slot="slider"
     className={cn(
       "relative flex w-full touch-none items-center select-none",
-      "[--slider-fill:hsl(var(--foreground)_/_0.7)]",
+      "[--slider-fill:hsl(var(--color-neutral-700))]",
       "data-[disabled]:opacity-50",
       className
     )}
