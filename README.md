@@ -2,7 +2,7 @@
 
 Shared UI package for **UINK Tools** (`uink-brand-tokens`, `uink-brand-persona`, `uink-map2`, and other `uink-*` apps).
 
-This repo (`uink-kit`) is the source of truth. Apps install it from GitHub at build time.
+This repo (`uink-kit`) is the source of truth, published to npm as `@uink/ui` on version tags (`v*`).
 
 ## What’s inside
 
@@ -28,15 +28,10 @@ Both themes use a **darker canvas + lighter cards** elevation:
 
 ## Consumer setup (Vite + React + Tailwind)
 
-```json
-"@uink/ui": "git+https://github.com/pabliqe/uink-kit.git#main"
-```
-
-Netlify `npm install` clones this repo (must stay **public**).
-
 ```bash
-npm install git+https://github.com/pabliqe/uink-kit.git#main
-# or: npm install file:../uink-kit
+npm install @uink/ui
+# To pull a newer release later:
+npm update @uink/ui
 ```
 
 ```js
@@ -97,6 +92,15 @@ import { LanguageSelector, detectBrowserLang, type UiLang } from "@uink/ui";
 
 const [lang, setLang] = useState<UiLang>(detectBrowserLang);
 <LanguageSelector value={lang} onValueChange={setLang} />
+```
+
+## Publishing a release
+
+Releases publish automatically to npm via `.github/workflows/publish.yml` whenever a `v*` tag is pushed (requires an `NPM_TOKEN` repository secret with publish access to `@uink/ui`).
+
+```bash
+npm version patch   # or minor / major (updates package.json + lockfile + git tag)
+git push --follow-tags
 ```
 
 ## Out of scope
