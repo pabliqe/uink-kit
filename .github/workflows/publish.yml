@@ -20,9 +20,16 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
+          node-version: 24
           cache: npm
+
+      - name: Ensure npm supports OIDC Trusted Publishing (>= 11.5.1)
+        run: |
+          NPM_MAJOR=$(npm -v | cut -d. -f1)
+          NPM_MINOR=$(npm -v | cut -d. -f2)
+          if [ "$NPM_MAJOR" -lt 11 ] || { [ "$NPM_MAJOR" -eq 11 ] && [ "$NPM_MINOR" -lt 6 ]; }; then
+            npm install -g "npm@^11.6.0"
+          fi
 
       - name: Verify tag matches package.json version
         if: startsWith(github.ref, 'refs/tags/v')
@@ -43,6 +50,15 @@ jobs:
           npm run gallery:build
 
       - name: Publish package to npm
-        run: npm publish --provenance --access public
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            echo "Publishing with NPM_TOKEN bootstrap..."
+            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+            npm publish --provenance --access public
+            npm config delete //registry.npmjs.org/:_authToken
+          else
+            echo "Publishing via npm Trusted Publishing (OIDC)..."
+            npm publish --access public
+          fi
